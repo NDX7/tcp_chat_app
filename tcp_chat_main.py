@@ -1,5 +1,8 @@
 import socket
-
-server=socket.create_connection(("192.168.1.3", 8080))
-server.sendall(b"hello\n")
-server.close()
+server=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+server.connect(("192.168.1.9", 1111))
+try:
+    while True:
+        server.sendall(b"test_server_hello\n")
+except KeyboardInterrupt:
+    server.close()
