@@ -15,8 +15,8 @@ except(OSError):
     sys.exit(1)
 
 
-
 try:
+    conn,addr=listener.accept()
     while True:
         while flag==0:
                #sender_bloack
@@ -24,14 +24,15 @@ try:
                 s.sendall(("chat:"+msg+"\n").encode("utf-8"))
                 flag=1
         while flag!=0:
-                conn,addr=listener.accept()
+                
                 recived_msg=conn.recv(1024)
                 print("client2:",recived_msg)
-                conn.close()
+                
                 flag=0
         
   
 except(KeyboardInterrupt):
     s.close()
+    conn.close()
     listener.close()
   
